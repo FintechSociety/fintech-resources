@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import HeroMock from '../components/HeroMock.jsx';
+import Props from '../components/Props.jsx';
 import Cta from '../components/Cta.jsx';
-import { Arrow, Check, Book, Cap, Chart, Tool, Play, News } from '../components/Icons.jsx';
+import { Arrow, Check, Tick, Book, Cap, Chart, Tool, Play, News } from '../components/Icons.jsx';
 
 const DIVISIONS = [
   {
@@ -56,17 +57,27 @@ export default function Home() {
   return (
     <>
       <header className="hero">
+        <Props />
+
         <div className="wrap">
           <span className="badge">
             <span className="dot" />
-            36 resources · 3 divisions · always free
+            Student-run resource library
           </span>
 
-          <h1>Learn finance without the guesswork</h1>
+          <h1>
+            Finance resources, sorted.
+            <br />
+            <span className="soft">
+              Books, courses, and tools worth
+              <br />
+              your time, read by us first.
+            </span>
+          </h1>
 
           <p className="lede">
-            A curated library for quant, consulting, and finance. Every entry was read by
-            a society member first, so you can start today instead of building a reading list.
+            Three divisions, thirty-six entries, no paywalls and no logins. Start today
+            instead of spending a week assembling a reading list.
           </p>
 
           <div className="hero-actions">
@@ -74,10 +85,16 @@ export default function Home() {
             <Link className="btn btn-light" to="/finance">New here? Start with Finance</Link>
           </div>
 
-          <div className="pill-row">
-            <Link className="pill" to="/quant" style={{ '--c': '#4f46e5' }}><i />Quant <b>12</b></Link>
-            <Link className="pill" to="/consulting" style={{ '--c': '#d97706' }}><i />Consulting <b>12</b></Link>
-            <Link className="pill" to="/finance" style={{ '--c': '#059669' }}><i />Finance <b>12</b></Link>
+          <div className="checkrow">
+            <Link to="/quant" style={{ '--c': '#4f46e5' }}>
+              <span className="cc"><Tick /></span>Quant <b>12</b>
+            </Link>
+            <Link to="/consulting" style={{ '--c': '#d97706' }}>
+              <span className="cc"><Tick /></span>Consulting <b>12</b>
+            </Link>
+            <Link to="/finance" style={{ '--c': '#059669' }}>
+              <span className="cc"><Tick /></span>Finance <b>12</b>
+            </Link>
           </div>
 
           <HeroMock />

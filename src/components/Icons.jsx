@@ -15,6 +15,12 @@ export const Arrow = ({ size = 14 }) => (
   </svg>
 );
 
+export const Tick = () => (
+  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+    <path d="m2.5 6.3 2.4 2.4L9.6 3.9" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 export const Check = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.14" />
