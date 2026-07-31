@@ -1,127 +1,202 @@
 import { Link } from 'react-router-dom';
-import Arrow from '../components/Arrow.jsx';
+import HeroMock from '../components/HeroMock.jsx';
 import Cta from '../components/Cta.jsx';
+import { Arrow, Check, Book, Cap, Chart, Tool, Play, News } from '../components/Icons.jsx';
 
 const DIVISIONS = [
   {
-    idx: '01',
     to: '/quant',
-    mark: 'm-quant',
+    color: '#4f46e5',
     title: 'Quant',
+    img: 'images/div-quant.jpg',
+    alt: 'A trading terminal displaying candlestick charts',
     desc: 'Probability, statistics, and the programming needed to price instruments, backtest strategies, and clear quantitative interviews.',
   },
   {
-    idx: '02',
     to: '/consulting',
-    mark: 'm-consult',
+    color: '#d97706',
     title: 'Consulting',
+    img: 'images/div-consulting.jpg',
+    alt: 'A team working together around a meeting table',
     desc: 'Case frameworks, market sizing, and structured communication: the preparation expected for strategy and consulting interviews.',
   },
   {
-    idx: '03',
     to: '/finance',
-    mark: 'm-finance',
+    color: '#059669',
     title: 'Finance',
+    img: 'images/div-finance.jpg',
+    alt: 'Financial documents and a calculator on a desk',
     desc: 'Markets, corporate finance, and valuation. The foundation the other two divisions build on, written for people starting from zero.',
   },
 ];
 
-const RAIL = [
-  { n: '36', l: 'Resources indexed' },
-  { n: '3', l: 'Divisions' },
-  { n: '12', l: 'Per division' },
-  { n: 'Free', l: 'Cost to access' },
+const INSIDE = [
+  { icon: <Book />, cls: 'i-amber', title: 'Books', desc: 'The handful worth your money, with a note on what each one is actually good for.' },
+  { icon: <Cap />, cls: 'i-blue', title: 'Courses', desc: 'University lectures and structured programmes, nearly all of them free to audit.' },
+  { icon: <Chart />, cls: 'i-indigo', title: 'Practice', desc: 'Problem sets, puzzles, and live case partners, because reading alone does not stick.' },
+  { icon: <Tool />, cls: 'i-emerald', title: 'Tools', desc: 'Backtesters, charting platforms, and the data libraries every desk expects you to know.' },
+  { icon: <Play />, cls: 'i-rose', title: 'Video', desc: 'Channels that explain properly instead of selling you a trading course.' },
+  { icon: <News />, cls: 'i-slate', title: 'Reading', desc: 'References and short newsletters that build market context a few minutes at a time.' },
 ];
 
-const NOTES = [
-  { n: '01', t: 'New to the subject? Begin with the Finance division, which assumes no prior background.' },
-  { n: '02', t: 'Every entry links out to its original source. Nothing is mirrored or hosted here.' },
-  { n: '03', t: 'Items marked Free need no payment, licence, or institutional login.' },
-  { n: '04', t: 'Society members can add an entry by editing the division file and opening a pull request.' },
+const PROBLEMS = [
+  { color: '#e11d48', title: 'Scattered', desc: 'The good material exists, but it is spread across forums, syllabi, and half-remembered recommendations from a senior.' },
+  { color: '#d97706', title: 'Untested', desc: 'Most reading lists get copied, never used. Nobody who wrote them will tell you which book they gave up on halfway.' },
+  { color: '#4f46e5', title: 'Overwhelming', desc: 'Starting is the hardest part. Without an order to work in, the sensible move looks like reading everything at once.' },
+];
+
+const CHECKS = [
+  'Someone in the society worked through it before it was listed.',
+  'Where two resources overlap, only the better one stays.',
+  'Anything marked Free needs no payment, licence, or college login.',
+  'Every entry links to the original source. Nothing is mirrored here.',
 ];
 
 export default function Home() {
   return (
     <>
-      <header className="wrap hero">
-        <div>
-          <p className="eyebrow">FinTech Society · Resource Library</p>
-          <h1>
-            A curated library for students entering <em>finance</em>.
-          </h1>
+      <header className="hero">
+        <div className="wrap">
+          <span className="badge">
+            <span className="dot" />
+            36 resources · 3 divisions · always free
+          </span>
+
+          <h1>Learn finance without the guesswork</h1>
+
           <p className="lede">
-            Books, courses, and tools selected by society members and organised by division,
-            so you can find the right starting point instead of guessing at a reading list.
+            A curated library for quant, consulting, and finance. Every entry was read by
+            a society member first, so you can start today instead of building a reading list.
           </p>
-          <a className="btn btn-primary" href="#divisions">Browse divisions</a>
-          <Link className="btn btn-quiet" to="/finance">Start with fundamentals</Link>
-        </div>
 
-        <figure className="hero-figure">
-          <img src="images/hero-district.jpg" alt="Office towers in a financial district photographed from street level" />
-          <figcaption>Quant · Consulting · Finance</figcaption>
-        </figure>
-      </header>
-
-      <div className="wrap">
-        <div className="rail">
-          {RAIL.map((r) => (
-            <div className="rail-item" key={r.l}>
-              <div className="n">{r.n}</div>
-              <div className="l">{r.l}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <main>
-        <section className="wrap section" id="divisions">
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">The index</p>
-              <h2>Three divisions, one library.</h2>
-            </div>
-            <p className="sub">
-              Each division keeps its own reading list of books, courses, practice material, and tools.
-            </p>
+          <div className="hero-actions">
+            <a className="btn btn-dark" href="#divisions">Browse the library <Arrow /></a>
+            <Link className="btn btn-light" to="/finance">New here? Start with Finance</Link>
           </div>
 
-          <div className="divisions">
-            {DIVISIONS.map((d) => (
-              <Link className={`division ${d.mark}`} to={d.to} key={d.title}>
-                <span className="idx">{d.idx}</span>
-                <h3>{d.title}</h3>
-                <p>{d.desc}</p>
-                <span className="go">View resources <Arrow /></span>
-              </Link>
-            ))}
+          <div className="pill-row">
+            <Link className="pill" to="/quant" style={{ '--c': '#4f46e5' }}><i />Quant <b>12</b></Link>
+            <Link className="pill" to="/consulting" style={{ '--c': '#d97706' }}><i />Consulting <b>12</b></Link>
+            <Link className="pill" to="/finance" style={{ '--c': '#059669' }}><i />Finance <b>12</b></Link>
+          </div>
+
+          <HeroMock />
+        </div>
+      </header>
+
+      <main>
+        {/* What's inside */}
+        <section className="section" id="inside">
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="eyebrow">What is inside</p>
+              <h2>Six kinds of resource, one shelf</h2>
+              <p>
+                Each division is sorted into the same categories, so you always know what
+                you are looking at and where it fits.
+              </p>
+            </div>
+
+            <div className="grid-3">
+              {INSIDE.map((c) => (
+                <article className="fcard" key={c.title}>
+                  <div className="fcard-head">
+                    <span className={`ico ${c.cls}`}>{c.icon}</span>
+                    <h3>{c.title}</h3>
+                  </div>
+                  <p>{c.desc}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="section section-sand">
-          <div className="wrap band">
-            <div>
-              <p className="eyebrow">Using the index</p>
-              <h2>Built to be read, not just collected.</h2>
+        {/* Divisions */}
+        <section className="section" id="divisions">
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="eyebrow">Pick a track</p>
+              <h2>Three divisions, one library</h2>
               <p>
-                Every entry was chosen because someone in the society actually worked through it.
-                Where two resources cover the same ground, we kept the one that teaches it better.
+                Each keeps its own reading list of books, courses, practice material, and tools.
+                Twelve entries apiece, no filler.
               </p>
             </div>
-            <ul className="notes">
-              {NOTES.map((note) => (
-                <li key={note.n}>
-                  <span>{note.n}</span>
-                  {note.t}
-                </li>
+
+            <div className="grid-3">
+              {DIVISIONS.map((d) => (
+                <Link className="dcard" to={d.to} key={d.title}>
+                  <div className="dcard-img">
+                    <img src={d.img} alt={d.alt} />
+                    <span className="chip" style={{ '--c': d.color }}><i />12 entries</span>
+                  </div>
+                  <div className="dcard-body">
+                    <h3>{d.title}</h3>
+                    <p>{d.desc}</p>
+                    <span className="go">View resources <Arrow /></span>
+                  </div>
+                </Link>
               ))}
-            </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Problem */}
+        <section className="section">
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="eyebrow">Why this exists</p>
+              <h2>Teaching yourself finance is mostly a search problem</h2>
+              <p>
+                The material is out there and much of it is free. Finding the right piece at
+                the right time is the part nobody helps with.
+              </p>
+            </div>
+
+            <div className="grid-3">
+              {PROBLEMS.map((p) => (
+                <div className="prob" key={p.title}>
+                  <h3><i style={{ background: p.color }} />{p.title}</h3>
+                  <p>{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* How we choose */}
+        <section className="section">
+          <div className="wrap split">
+            <div className="split-media">
+              <img
+                src="images/hero-district.jpg"
+                alt="Office towers in a financial district photographed from street level"
+              />
+            </div>
+            <div>
+              <p className="eyebrow" style={{ color: 'var(--blue)', fontWeight: 600, marginBottom: 14 }}>
+                How entries get in
+              </p>
+              <h2>Read first, listed second</h2>
+              <p className="lede">
+                This is not a scrape of the top search results. The list is short on purpose,
+                and it stays short.
+              </p>
+              <ul className="checks">
+                {CHECKS.map((c) => (
+                  <li key={c}><Check />{c}</li>
+                ))}
+              </ul>
+              <div style={{ marginTop: 26 }}>
+                <Link className="btn btn-dark" to="/quant">See it applied in Quant <Arrow /></Link>
+              </div>
+            </div>
           </div>
         </section>
 
         <Cta
-          title="Not sure where to begin?"
-          text="The Finance division covers markets, valuation, and investing from first principles, the shortest path into everything else here."
+          title="Start with the fundamentals"
+          text="The Finance division assumes no background at all. It covers markets, valuation, and investing from first principles, which is the shortest path into everything else here."
           to="/finance"
           btnLabel="Open Finance"
         />

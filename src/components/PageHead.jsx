@@ -1,25 +1,23 @@
-export default function PageHead({ eyebrow, mark, title, lede, image, alt, meta }) {
+export default function PageHead({ badge, title, lede, image, alt, stats }) {
   return (
-    <header className="page-head">
-      <div className="wrap page-head-inner">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <div className={`rule-mark ${mark}`} />
-          <p className="lede">{lede}</p>
-        </div>
-        <figure className="page-figure">
-          <img src={image} alt={alt} />
-        </figure>
-      </div>
+    <header className="phead">
       <div className="wrap">
-        <div className="meta">
-          {meta.map((m) => (
-            <span key={m.label}>
-              {m.label} <b>{m.value}</b>
+        <span className="badge"><span className="dot" />{badge}</span>
+        <h1>{title}</h1>
+        <p className="lede">{lede}</p>
+
+        <div className="stat-row">
+          {stats.map((s) => (
+            <span className="pill" key={s.label} style={{ '--c': s.color }}>
+              {s.color && <i />}
+              {s.label} <b>{s.value}</b>
             </span>
           ))}
         </div>
+
+        <figure className="phead-media">
+          <img src={image} alt={alt} />
+        </figure>
       </div>
     </header>
   );

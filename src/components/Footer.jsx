@@ -8,7 +8,7 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="about">
-            A student-run library of vetted learning material for quantitative finance,
+            A free, student-run library of learning material for quantitative finance,
             consulting, and the financial markets.
           </p>
         </div>
@@ -23,12 +23,25 @@ export default function Footer() {
         </div>
 
         <div className="footer-col">
-          <h4>About</h4>
+          <h4>Library</h4>
           <ul>
-            <li><Link to="/">Resource index</Link></li>
+            <li><Link to="/">Overview</Link></li>
+            <li><Link to="/finance">Start here</Link></li>
+            <li><Link to="/#inside">What is inside</Link></li>
+          </ul>
+        </div>
+
+        <div className="footer-col">
+          <h4>Contribute</h4>
+          <ul>
             <li>
               <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                Contribute on GitHub
+                Suggest a resource
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                View on GitHub
               </a>
             </li>
           </ul>

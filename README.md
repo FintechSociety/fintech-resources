@@ -66,12 +66,14 @@ To add a whole new section, add a `<ResSection>` with the next number:
 <ResSection num="05" title="Newsletters" subtitle="Weekly reading." items={NEWSLETTERS} />
 ```
 
-## Design notes
+## Design notes (v2)
 
-- **Type**: Source Serif 4 for headings, Inter for body, IBM Plex Mono for labels and figures.
-- **Colour**: near-black ink on white and warm sand (`#f7f6f3`), with a single navy accent (`#1b3a5c`). Each division has one muted mark colour: indigo (Quant), bronze (Consulting), green (Finance). All tokens are CSS variables at the top of `src/index.css`.
-- **Structure**: hairline rules and shared borders rather than drop shadows. Grids are borderless and separated by 1px lines.
+- **Type**: Figtree throughout, with Caveat for the handwritten aside in the hero. Headings run at weight 600 with `-0.03em` tracking; the h1 hits ~64px on desktop.
+- **Colour**: cool off-white page (`#f7fafc`), white cards, near-black `#0d111b` for buttons and the closing panel. Blue (`#2563eb`) carries links and badges. Category dots use indigo, amber, emerald, rose, and blue. All tokens are CSS variables at the top of `src/index.css`.
+- **Shape**: 100px pills for badges, buttons, and tags; 32/24/16px radii for cards. Soft layered shadows rather than hard borders.
 - **Photography**: four images in `public/images/`, sourced from Unsplash. Swap the files, keeping the same names, to rebrand without touching code.
+
+v1 was a serif editorial design. It is preserved on the `v1` tag: `git checkout v1`.
 
 ## Structure
 
@@ -84,10 +86,11 @@ src/
   App.jsx                Router, layout, scroll restoration
   index.css              Full design system
   components/
-    Nav.jsx  Footer.jsx  Logo.jsx  Arrow.jsx
-    PageHead.jsx         Division page header (photo + meta strip)
-    ResSection.jsx       Numbered resource block and cards
-    Cta.jsx              Closing call-out
+    Nav.jsx  Footer.jsx  Logo.jsx  Icons.jsx
+    HeroMock.jsx         Faux library UI shown in the hero
+    PageHead.jsx         Division page header (badge, stats, wide photo)
+    ResSection.jsx       Resource block and cards
+    Cta.jsx              Closing call-out panel
   pages/
     Home.jsx  Quant.jsx  Consulting.jsx  Finance.jsx
 static-version/          Original plain HTML/CSS build, no longer used, safe to delete

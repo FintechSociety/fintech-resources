@@ -102,28 +102,27 @@ export default function Quant() {
   return (
     <>
       <PageHead
-        eyebrow="Division 01"
-        mark="m-quant"
-        title="The mathematics behind the trade."
+        badge="Quant division"
+        title="The mathematics behind the trade"
         lede="Probability, stochastic processes, and programming, from foundations through to backtesting a strategy and sitting a quantitative interview."
         image="images/div-quant.jpg"
         alt="A trading terminal displaying candlestick charts and an order book"
-        meta={[
-          { label: 'Entries', value: '12' },
+        stats={[
+          { label: 'Entries', value: '12', color: '#4f46e5' },
           { label: 'Level', value: 'Intermediate to advanced' },
           { label: 'Assumes', value: 'Calculus, basic Python' },
         ]}
       />
 
-      <main className="wrap section-top">
-        <ResSection num="01" title="Books" subtitle="Read in this order." items={BOOKS} />
-        <ResSection num="02" title="Courses" subtitle="Structured, mostly open access." items={COURSES} />
-        <ResSection num="03" title="Practice" subtitle="Problems and practitioner writing." items={PRACTICE} />
-        <ResSection num="04" title="Tools" subtitle="Where the work actually happens." items={TOOLS} />
+      <main className="wrap section">
+        <ResSection title="Books" subtitle="Read in this order." items={BOOKS} />
+        <ResSection title="Courses" subtitle="Structured, mostly open access." items={COURSES} />
+        <ResSection title="Practice" subtitle="Problems and practitioner writing." items={PRACTICE} />
+        <ResSection title="Tools" subtitle="Where the work actually happens." items={TOOLS} />
       </main>
 
       <Cta
-        title="Quant work rests on financial intuition."
+        title="Quant work rests on financial intuition"
         text="Knowing why an instrument is priced the way it is will take you further than another library. The Finance division covers that ground."
         to="/finance"
         btnLabel="Open Finance"

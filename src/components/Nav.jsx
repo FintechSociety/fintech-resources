@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import Logo from './Logo.jsx';
 
 export default function Nav() {
@@ -12,6 +12,7 @@ export default function Nav() {
           <li><NavLink to="/consulting">Consulting</NavLink></li>
           <li><NavLink to="/finance">Finance</NavLink></li>
         </ul>
+        <Link className="btn btn-dark btn-sm" to="/finance">Start learning</Link>
       </div>
     </nav>
   );

@@ -102,28 +102,27 @@ export default function Consulting() {
   return (
     <>
       <PageHead
-        eyebrow="Division 02"
-        mark="m-consult"
-        title="Structure the problem before solving it."
+        badge="Consulting division"
+        title="Structure the problem before solving it"
         lede="Frameworks, market sizing, and the communication habits that consulting interviews are actually assessing, with the practice material to rehearse them."
         image="images/div-consulting.jpg"
         alt="A team working together with laptops around a long meeting table"
-        meta={[
-          { label: 'Entries', value: '12' },
+        stats={[
+          { label: 'Entries', value: '12', color: '#d97706' },
           { label: 'Level', value: 'Beginner to advanced' },
           { label: 'Assumes', value: 'No prior background' },
         ]}
       />
 
-      <main className="wrap section-top">
-        <ResSection num="01" title="Books" subtitle="The case-prep canon." items={BOOKS} />
-        <ResSection num="02" title="Case Practice" subtitle="Partners and live cases." items={PRACTICE} />
-        <ResSection num="03" title="Guides" subtitle="Written reference material." items={GUIDES} />
-        <ResSection num="04" title="Video and Drills" subtitle="Watch, then rehearse." items={VIDEO} />
+      <main className="wrap section">
+        <ResSection title="Books" subtitle="The case-prep canon." items={BOOKS} />
+        <ResSection title="Case Practice" subtitle="Partners and live cases." items={PRACTICE} />
+        <ResSection title="Guides" subtitle="Written reference material." items={GUIDES} />
+        <ResSection title="Video and Drills" subtitle="Watch, then rehearse." items={VIDEO} />
       </main>
 
       <Cta
-        title="Most cases are finance questions in disguise."
+        title="Most cases are finance questions in disguise"
         text="Profitability, valuation, and market entry all rest on the fundamentals. Cover them once and every case gets easier."
         to="/finance"
         btnLabel="Open Finance"

@@ -102,28 +102,27 @@ export default function Finance() {
   return (
     <>
       <PageHead
-        eyebrow="Division 03"
-        mark="m-finance"
-        title="How capital is priced and allocated."
+        badge="Finance division"
+        title="How capital is priced and allocated"
         lede="Markets, corporate finance, and valuation, beginning at what a share actually represents and ending at a discounted cash flow model you have built yourself."
         image="images/div-finance.jpg"
         alt="Financial documents, a calculator, and a pen arranged on a desk"
-        meta={[
-          { label: 'Entries', value: '12' },
+        stats={[
+          { label: 'Entries', value: '12', color: '#059669' },
           { label: 'Level', value: 'Beginner' },
           { label: 'Assumes', value: 'No prior background' },
         ]}
       />
 
-      <main className="wrap section-top">
-        <ResSection num="01" title="Books" subtitle="Start at the top." items={BOOKS} />
-        <ResSection num="02" title="Courses" subtitle="Open access, university grade." items={COURSES} />
-        <ResSection num="03" title="Reading" subtitle="Reference and daily context." items={READING} />
-        <ResSection num="04" title="Video and Tools" subtitle="Watch, then follow along." items={VIDEO} />
+      <main className="wrap section">
+        <ResSection title="Books" subtitle="Start at the top." items={BOOKS} />
+        <ResSection title="Courses" subtitle="Open access, university grade." items={COURSES} />
+        <ResSection title="Reading" subtitle="Reference and daily context." items={READING} />
+        <ResSection title="Video and Tools" subtitle="Watch, then follow along." items={VIDEO} />
       </main>
 
       <Cta
-        title="Fundamentals covered?"
+        title="Fundamentals covered? Go deeper"
         text="Quant applies the mathematics to price these instruments; Consulting applies the reasoning to business problems. Both build on this division."
         to="/quant"
         btnLabel="Open Quant"

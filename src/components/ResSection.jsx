@@ -1,4 +1,4 @@
-import Arrow from './Arrow.jsx';
+import { Arrow } from './Icons.jsx';
 
 const TAG = {
   free:   { cls: 't-free',   label: 'Free' },
@@ -11,8 +11,8 @@ const TAG = {
 function ResCard({ tag, title, desc, href, linkText }) {
   const t = TAG[tag];
   return (
-    <article className="res-card">
-      <span className={`tag ${t.cls}`}>{t.label}</span>
+    <article className="rcard">
+      <span className={`tag ${t.cls}`}><i />{t.label}</span>
       <h3>{title}</h3>
       <p>{desc}</p>
       <a className="link" href={href} target="_blank" rel="noopener noreferrer">
@@ -22,12 +22,12 @@ function ResCard({ tag, title, desc, href, linkText }) {
   );
 }
 
-export default function ResSection({ num, title, subtitle, items }) {
+export default function ResSection({ id, title, subtitle, items }) {
   return (
-    <section className="res-block">
+    <section className="res-block" id={id}>
       <header className="res-head">
-        <span className="num">{num}</span>
         <h2>{title}</h2>
+        <span className="count">{items.length}</span>
         <span className="sub">{subtitle}</span>
       </header>
       <div className="res-grid">
