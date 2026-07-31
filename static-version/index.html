@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTech Club — Resource Hub</title>
+  <meta name="description" content="Curated fintech resources from our college FinTech Club — Quant, Consulting, and Finance divisions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-6 4 3 6-8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        FinTech Club
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="quant.html">Quant</a></li>
+        <li><a href="consulting.html">Consulting</a></li>
+        <li><a href="finance.html">Finance</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="wrap hero">
+    <div>
+      <span class="kicker">📚 The Club Resource Hub</span>
+      <h1>Everything you need to break into <span class="hl">fintech</span>, in one place.</h1>
+      <p>Hand-picked books, courses, tools, and guides curated by our club members — organized by division so you can start learning today, for free.</p>
+      <a class="btn btn-primary" href="#divisions">Explore Divisions</a>
+      <a class="btn btn-ghost" href="finance.html">Start with Basics</a>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colorful stock chart illustration">
+        <rect width="480" height="360" fill="#eef3ff"/>
+        <!-- grid -->
+        <g stroke="#d4defc" stroke-width="1.5">
+          <line x1="0" y1="70" x2="480" y2="70"/><line x1="0" y1="140" x2="480" y2="140"/>
+          <line x1="0" y1="210" x2="480" y2="210"/><line x1="0" y1="280" x2="480" y2="280"/>
+        </g>
+        <!-- area fill -->
+        <path d="M20 300 L90 240 L160 265 L230 175 L300 200 L370 110 L455 65 L455 340 L20 340 Z" fill="#2d5bff" opacity="0.12"/>
+        <!-- candlesticks -->
+        <g stroke="#14142b" stroke-width="2">
+          <line x1="70" y1="200" x2="70" y2="290"/><rect x="58" y="220" width="24" height="50" rx="3" fill="#ff6b6b" stroke="#14142b" stroke-width="2.5"/>
+          <line x1="140" y1="180" x2="140" y2="280"/><rect x="128" y="200" width="24" height="55" rx="3" fill="#06d6a0" stroke="#14142b" stroke-width="2.5"/>
+          <line x1="210" y1="130" x2="210" y2="230"/><rect x="198" y="150" width="24" height="55" rx="3" fill="#06d6a0" stroke="#14142b" stroke-width="2.5"/>
+          <line x1="280" y1="150" x2="280" y2="245"/><rect x="268" y="170" width="24" height="50" rx="3" fill="#ff6b6b" stroke="#14142b" stroke-width="2.5"/>
+          <line x1="350" y1="80" x2="350" y2="190"/><rect x="338" y="100" width="24" height="60" rx="3" fill="#06d6a0" stroke="#14142b" stroke-width="2.5"/>
+          <line x1="420" y1="45" x2="420" y2="140"/><rect x="408" y="60" width="24" height="55" rx="3" fill="#06d6a0" stroke="#14142b" stroke-width="2.5"/>
+        </g>
+        <!-- trend line -->
+        <path d="M20 300 L90 240 L160 265 L230 175 L300 200 L370 110 L455 65" fill="none" stroke="#2d5bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- coins -->
+        <circle cx="60" cy="60" r="26" fill="#ffc94d" stroke="#14142b" stroke-width="3"/>
+        <text x="60" y="70" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="700" fill="#14142b">$</text>
+        <circle cx="115" cy="90" r="18" fill="#ff5da2" stroke="#14142b" stroke-width="3"/>
+        <text x="115" y="97" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" fill="#fff">₹</text>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- Divisions -->
+    <section class="wrap section" id="divisions">
+      <div class="section-head">
+        <h2>Pick your division 🎯</h2>
+        <p>Each division maintains its own curated library. Choose your track and dive in.</p>
+      </div>
+      <div class="divisions">
+        <a class="division-card" href="quant.html">
+          <span class="icon icon-quant">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Quant</h3>
+          <p>Mathematics, probability, algorithmic trading, and programming — the toolkit for quantitative finance and trading roles.</p>
+          <span class="go go-quant">Explore Quant →</span>
+        </a>
+        <a class="division-card" href="consulting.html">
+          <span class="icon icon-consult">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L12 3z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Consulting</h3>
+          <p>Case interviews, guesstimates, frameworks, and business problem-solving — everything to prep for consulting careers.</p>
+          <span class="go go-consult">Explore Consulting →</span>
+        </a>
+        <a class="division-card" href="finance.html">
+          <span class="icon icon-finance">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2.2"/><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 010 3.5H9.5h4a1.75 1.75 0 010 3.5H9.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Finance</h3>
+          <p>Markets, valuation, corporate finance, and investing fundamentals — the core knowledge every fintech enthusiast needs.</p>
+          <span class="go go-finance">Explore Finance →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="wrap section">
+      <div class="stats">
+        <div class="stat"><h3>60+</h3><p>Curated resources</p></div>
+        <div class="stat"><h3>3</h3><p>Specialized divisions</p></div>
+        <div class="stat"><h3>100%</h3><p>Free to access</p></div>
+        <div class="stat"><h3>∞</h3><p>Things to learn</p></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="wrap section">
+      <div class="cta">
+        <h2>New here? Start with the fundamentals.</h2>
+        <p>The Finance division's beginner track covers markets, valuation, and investing from zero.</p>
+        <a class="btn" href="finance.html">Go to Finance Resources</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-6 4 3 6-8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        FinTech Club
+      </a>
+      <ul class="footer-links">
+        <li><a href="quant.html">Quant</a></li>
+        <li><a href="consulting.html">Consulting</a></li>
+        <li><a href="finance.html">Finance</a></li>
+      </ul>
+      <p>Made with 💙 by the FinTech Club</p>
+    </div>
+  </footer>
+
+</body>
+</html>
