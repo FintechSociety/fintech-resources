@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo.jsx';
+import ScrollLink from './ScrollLink.jsx';
 
 export default function Footer() {
   return (
@@ -27,7 +28,7 @@ export default function Footer() {
           <ul>
             <li><Link to="/">Overview</Link></li>
             <li><Link to="/finance">Start here</Link></li>
-            <li><Link to="/#inside">What is inside</Link></li>
+            <li><ScrollLink id="inside">What is inside</ScrollLink></li>
           </ul>
         </div>
 

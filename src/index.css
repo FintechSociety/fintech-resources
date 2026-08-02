@@ -668,12 +668,20 @@ footer {
   margin-bottom: 15px;
 }
 .footer-col li { margin-bottom: 11px; }
-.footer-col a {
+.footer-col a,
+.footer-col button {
+  font-family: inherit;
   font-size: 0.9375rem;
   color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
   transition: color 0.15s ease;
 }
-.footer-col a:hover { color: var(--ink); }
+.footer-col a:hover,
+.footer-col button:hover { color: var(--ink); }
 
 .footer-bottom {
   border-top: 1px solid var(--line);

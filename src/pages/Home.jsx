@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import HeroMock from '../components/HeroMock.jsx';
 import Props from '../components/Props.jsx';
+import ScrollLink from '../components/ScrollLink.jsx';
 import Cta from '../components/Cta.jsx';
 import { Arrow, Check, Tick, Book, Cap, Chart, Tool, Play, News } from '../components/Icons.jsx';
 
@@ -81,7 +82,7 @@ export default function Home() {
           </p>
 
           <div className="hero-actions">
-            <a className="btn btn-dark" href="#divisions">Browse the library <Arrow /></a>
+            <ScrollLink className="btn btn-dark" id="divisions">Browse the library <Arrow /></ScrollLink>
             <Link className="btn btn-light" to="/finance">New here? Start with Finance</Link>
           </div>
 
