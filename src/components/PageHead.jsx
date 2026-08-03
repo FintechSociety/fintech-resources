@@ -1,6 +1,9 @@
+import Props from './Props.jsx';
+
 export default function PageHead({ badge, title, lede, image, alt, stats }) {
   return (
     <header className="phead">
+      <Props variant="page" />
       <div className="wrap">
         <span className="badge"><span className="dot" />{badge}</span>
         <h1>{title}</h1>

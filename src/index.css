@@ -209,16 +209,24 @@ h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
 /* ---------- Floating desk objects ---------- */
 .props { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .prop { position: absolute; display: block; }
-.prop svg { width: 100%; height: auto; display: block; }
+.prop img {
+  width: 100%; height: auto; display: block;
+  mix-blend-mode: multiply;
+}
 
-.prop-book   { width: 205px; top: 78px;  left: -52px;  transform: rotate(-14deg); }
-.prop-clip   { width: 82px;  top: 344px; left: 44px;   transform: rotate(15deg); }
-.prop-note   { width: 148px; top: 616px; left: -32px;  transform: rotate(-10deg); }
-.prop-calc   { width: 136px; top: 104px; right: -38px; transform: rotate(14deg); }
-.prop-pencil { width: 60px;  top: 322px; right: 52px;  transform: rotate(26deg); }
-.prop-coins  { width: 158px; top: 596px; right: -22px; transform: rotate(-3deg); }
+/* Hero: mostly bled off the edges so only a corner of each object shows,
+   keeping the centred text column clear. */
+.p-glasses { width: 200px; top: 96px;  left: -62px;  transform: rotate(-13deg); }
+.p-ethcoin { width: 96px;  top: 396px; left: 18px;   transform: rotate(9deg); }
+.p-cup     { width: 152px; top: 622px; left: -44px;  transform: rotate(7deg); }
+.p-macbook { width: 340px; top: 54px;  right: -196px; transform: rotate(13deg); }
+.p-coins   { width: 214px; top: 494px; right: -74px; transform: rotate(-5deg); }
 
-@media (max-width: 1240px) { .props { display: none; } }
+/* Division page headers get a lighter pair. */
+.p-pg-clip  { width: 150px; top: 62px;  left: -48px;  transform: rotate(-16deg); }
+.p-pg-coins { width: 172px; top: 128px; right: -62px; transform: rotate(8deg); }
+
+@media (max-width: 1300px) { .props { display: none; } }
 
 /* ---------- Blue check row ---------- */
 .checkrow {
@@ -517,7 +525,13 @@ h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
 /* ============================================================
    Division page header
    ============================================================ */
-.phead { padding: 60px 0 0; text-align: center; }
+.phead {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0 0;
+  text-align: center;
+}
+.phead > .wrap { position: relative; z-index: 2; }
 .phead h1 { margin: 20px 0 18px; font-size: clamp(2.3rem, 5vw, 3.4rem); }
 .phead .lede { max-width: 52ch; margin: 0 auto 28px; }
 
