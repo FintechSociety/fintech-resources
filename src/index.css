@@ -281,16 +281,17 @@ h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
   position: relative;
   max-width: 880px;
   margin: 0 auto;
-  padding-bottom: 96px;
+  padding: 54px 0 96px;
 }
+/* sits in the right-hand margin, arrow pointing down into the card */
 .mock-note {
   position: absolute;
-  top: -16px; right: 8px;
-  transform: rotate(-7deg);
+  top: -4px; right: -68px;
+  transform: rotate(-6deg);
   text-align: left;
   z-index: 3;
 }
-.mock-note svg { margin: 2px 0 0 26px; }
+.mock-note svg { margin: 0 0 0 34px; }
 
 .mock {
   position: relative;
@@ -302,26 +303,22 @@ h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
   text-align: left;
   z-index: 2;
 }
-/* layered cards peeking behind */
-.mock::before, .mock::after {
-  content: "";
+/* Layered cards peeking out behind the mock. These are siblings, not
+   pseudo-elements: .mock sets z-index, which makes it a stacking context, and
+   a z-index:-1 child of a stacking context paints above the parent's own
+   background instead of behind it. */
+.mock-stack {
   position: absolute;
   left: 50%;
+  transform: translateX(-50%);
+  height: 44px;
   border-radius: var(--r-xl);
   background: var(--card);
   border: 1px solid var(--line);
-  z-index: -1;
+  z-index: 1;
 }
-.mock::before {
-  width: 94%; height: 40px; top: -14px;
-  transform: translateX(-50%);
-  opacity: 0.85;
-}
-.mock::after {
-  width: 87%; height: 40px; top: -26px;
-  transform: translateX(-50%);
-  opacity: 0.6;
-}
+.mock-stack.s1 { width: 95%; top: 44px; opacity: 0.8; }
+.mock-stack.s2 { width: 89%; top: 35px; opacity: 0.5; }
 
 .mock-bar {
   display: flex; align-items: center; gap: 8px;

@@ -29,6 +29,9 @@ export default function HeroMock() {
         <Squiggle />
       </div>
 
+      <div className="mock-stack s2" />
+      <div className="mock-stack s1" />
+
       <div className="mock">
         <div className="mock-bar">
           <span /><span /><span />
