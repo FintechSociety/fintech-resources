@@ -4,33 +4,7 @@ import Props from '../components/Props.jsx';
 import ScrollLink from '../components/ScrollLink.jsx';
 import Cta from '../components/Cta.jsx';
 import { Arrow, Check, Tick, Book, Cap, Chart, Tool, Play, News } from '../components/Icons.jsx';
-
-const DIVISIONS = [
-  {
-    to: '/quant',
-    color: '#4f46e5',
-    title: 'Quant',
-    img: 'images/div-quant.jpg',
-    alt: 'A trading terminal displaying candlestick charts',
-    desc: 'Probability, statistics, and the programming needed to price instruments, backtest strategies, and clear quantitative interviews.',
-  },
-  {
-    to: '/consulting',
-    color: '#d97706',
-    title: 'Consulting',
-    img: 'images/div-consulting.jpg',
-    alt: 'A team working together around a meeting table',
-    desc: 'Case frameworks, market sizing, and structured communication: the preparation expected for strategy and consulting interviews.',
-  },
-  {
-    to: '/finance',
-    color: '#059669',
-    title: 'Finance',
-    img: 'images/div-finance.jpg',
-    alt: 'Financial documents and a calculator on a desk',
-    desc: 'Markets, corporate finance, and valuation. The foundation the other two divisions build on, written for people starting from zero.',
-  },
-];
+import { DIVISIONS, TOTAL } from '../data/index.js';
 
 const INSIDE = [
   { icon: <Book />, cls: 'i-amber', title: 'Books', desc: 'The handful worth your money, with a note on what each one is actually good for.' },
@@ -63,7 +37,7 @@ export default function Home() {
         <div className="wrap">
           <span className="badge">
             <span className="dot" />
-            Student-run resource library
+            {TOTAL} resources · 3 divisions · always free
           </span>
 
           <h1>
@@ -77,8 +51,8 @@ export default function Home() {
           </h1>
 
           <p className="lede">
-            Three divisions, thirty-six entries, no paywalls and no logins. Start today
-            instead of spending a week assembling a reading list.
+            Frameworks, casebooks, courses and tools across three divisions. No paywalls,
+            no logins. Start today instead of spending a week assembling a reading list.
           </p>
 
           <div className="hero-actions">
@@ -87,15 +61,11 @@ export default function Home() {
           </div>
 
           <div className="checkrow">
-            <Link to="/quant" style={{ '--c': '#4f46e5' }}>
-              <span className="cc"><Tick /></span>Quant <b>12</b>
-            </Link>
-            <Link to="/consulting" style={{ '--c': '#d97706' }}>
-              <span className="cc"><Tick /></span>Consulting <b>12</b>
-            </Link>
-            <Link to="/finance" style={{ '--c': '#059669' }}>
-              <span className="cc"><Tick /></span>Finance <b>12</b>
-            </Link>
+            {DIVISIONS.map((d) => (
+              <Link to={d.to} key={d.key} style={{ '--c': d.color }}>
+                <span className="cc"><Tick /></span>{d.title} <b>{d.count}</b>
+              </Link>
+            ))}
           </div>
 
           <HeroMock />
@@ -137,16 +107,18 @@ export default function Home() {
               <h2>Three divisions, one library</h2>
               <p>
                 Each keeps its own reading list of books, courses, practice material, and tools.
-                Twelve entries apiece, no filler.
+                Nothing is listed that a member has not worked through.
               </p>
             </div>
 
             <div className="grid-3">
               {DIVISIONS.map((d) => (
-                <Link className="dcard" to={d.to} key={d.title}>
+                <Link className="dcard" to={d.to} key={d.key}>
                   <div className="dcard-img">
                     <img src={d.img} alt={d.alt} />
-                    <span className="chip" style={{ '--c': d.color }}><i />12 entries</span>
+                    <span className="chip" style={{ '--c': d.color }}>
+                      <i />{d.count} entries
+                    </span>
                   </div>
                   <div className="dcard-body">
                     <h3>{d.title}</h3>

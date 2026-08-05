@@ -619,6 +619,19 @@ h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
 .t-course  { --c: #2563eb; }
 .t-video   { --c: #e11d48; }
 .t-tool    { --c: #4f46e5; }
+.t-pdf     { --c: #0e7490; }
+.t-audio   { --c: #7c3aed; }
+
+/* Source credit line under a division header */
+.credit {
+  margin: 0 auto 6px;
+  max-width: 62ch;
+  font-size: 0.875rem;
+  color: var(--faint);
+  text-align: center;
+}
+.credit a { color: var(--blue); font-weight: 500; }
+.credit a:hover { text-decoration: underline; }
 
 /* ============================================================
    Closing CTA

@@ -6,6 +6,8 @@ const TAG = {
   course: { cls: 't-course', label: 'Course' },
   video:  { cls: 't-video',  label: 'Video' },
   tool:   { cls: 't-tool',   label: 'Tool' },
+  pdf:    { cls: 't-pdf',    label: 'PDF' },
+  audio:  { cls: 't-audio',  label: 'Audio' },
 };
 
 function ResCard({ tag, title, desc, href, linkText }) {

@@ -1,4 +1,5 @@
 import { Squiggle } from './Icons.jsx';
+import { TOTAL } from '../data/index.js';
 
 const CARDS = [
   {
@@ -35,7 +36,7 @@ export default function HeroMock() {
       <div className="mock">
         <div className="mock-bar">
           <span /><span /><span />
-          <span className="mock-title">Resource library — 36 entries</span>
+          <span className="mock-title">Resource library · {TOTAL} entries</span>
         </div>
 
         <div className="mock-grid">
