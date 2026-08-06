@@ -10,18 +10,30 @@ export default function Quant() {
     <>
       <PageHead
         badge="Quant division"
-        title="The mathematics behind the trade"
-        lede="Probability, stochastic processes, and programming, from foundations through to backtesting a strategy and sitting a quantitative interview."
+        title="Three routes onto a trading floor"
+        lede="Quant hiring splits into trading, research, and development, and the three differ more than the shared job title suggests. Each track below lists what it actually tests and what to read for it."
         image="images/div-quant.jpg"
         alt="A trading terminal displaying candlestick charts and an order book"
         stats={[
           { label: 'Entries', value: String(division.count), color: division.color },
-          { label: 'Level', value: 'Intermediate to advanced' },
-          { label: 'Assumes', value: 'Calculus, basic Python' },
+          { label: 'Tracks', value: 'Trader, Researcher, Developer' },
+          { label: 'Target', value: 'HFT and market making firms' },
         ]}
       />
 
       <main className="wrap section">
+        <p className="credit">
+          Adapted from the{' '}
+          <a
+            href="https://github.com/AnkitGuin/Quant-RoadMap---Fintech-x-Ingenuity"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Quant Roadmap repository
+          </a>{' '}
+          built for Fintech x Ingenuity.
+        </p>
+
         {division.sections.map((s) => (
           <ResSection key={s.title} {...s} />
         ))}

@@ -16,7 +16,7 @@ export const DIVISIONS = [
     color: '#4f46e5',
     img: 'images/div-quant.jpg',
     alt: 'A trading terminal displaying candlestick charts',
-    desc: 'Probability, statistics, and the programming needed to price instruments, backtest strategies, and clear quantitative interviews.',
+    desc: 'Three separate tracks: trading, research, and development. Probability, machine learning, and low-latency systems, aimed at HFT and market making firms.',
     sections: quant,
   },
   {
