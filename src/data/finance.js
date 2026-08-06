@@ -1,6 +1,28 @@
-/* Finance division resources. */
+/* Finance division resources.
+   The boot camp PDFs under public/resources were produced by the Finance &
+   Economics Club, IIT Guwahati. */
 
 const sections = [
+  {
+    title: 'Boot Camp',
+    subtitle: 'A self-paced start, twelve days end to end.',
+    items: [
+      {
+        tag: 'pdf',
+        title: 'Fundamental Analysis Boot Camp, Book 1',
+        desc: 'The opening half of a twelve-day self-paced course on fundamental analysis, built by the Finance and Economics Club at IIT Guwahati.',
+        href: 'resources/fundamental-analysis-bootcamp-1.pdf',
+        linkText: 'Open PDF',
+      },
+      {
+        tag: 'pdf',
+        title: 'Fundamental Analysis Boot Camp, Book 2',
+        desc: 'The second half, moving from the basics into the advanced material. Work through Book 1 first.',
+        href: 'resources/fundamental-analysis-bootcamp-2.pdf',
+        linkText: 'Open PDF',
+      },
+    ],
+  },
   {
     title: 'Books',
     subtitle: 'Start at the top.',
@@ -24,6 +46,20 @@ const sections = [
         title: 'Investment Valuation',
         desc: "Damodaran's reference on valuing any asset: discounted cash flow, relative valuation, and where each one breaks.",
         href: 'https://www.goodreads.com/book/show/391488.Investment_Valuation',
+        linkText: 'View book',
+      },
+      {
+        tag: 'book',
+        title: 'Corporate Finance',
+        desc: 'Berk and DeMarzo, the standard university text. Heavy going alone, but the reference your course will assume you own.',
+        href: 'https://www.goodreads.com/book/show/149409072-corporate-finance-by-berk-jonathan-demarzo-peter-prentice-hall-2013',
+        linkText: 'View book',
+      },
+      {
+        tag: 'book',
+        title: 'Investment Banking',
+        desc: 'Rosenbaum and Pearl on valuation, leveraged buyouts, and M&A. The desk reference for anyone targeting banking.',
+        href: 'https://www.goodreads.com/book/show/6455493-investment-banking',
         linkText: 'View book',
       },
     ],
