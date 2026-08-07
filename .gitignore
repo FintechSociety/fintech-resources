@@ -1,3 +1,8 @@
 node_modules
 dist
 .claude
+
+# Local staging area for source PDFs. Only the curated copies under
+# public/resources are published; some originals exceed GitHub's 100 MB
+# per-file limit and would make the repo unpushable.
+Resources/
