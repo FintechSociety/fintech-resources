@@ -5,4 +5,8 @@ dist
 # Local staging area for source PDFs. Only the curated copies under
 # public/resources are published; some originals exceed GitHub's 100 MB
 # per-file limit and would make the repo unpushable.
-Resources/
+#
+# The leading slash is load-bearing: git sets core.ignorecase=true on
+# Windows, so an unanchored "Resources/" also matches public/resources/
+# and would silently drop every published PDF from the repo.
+/Resources/
