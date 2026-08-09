@@ -479,6 +479,12 @@ h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
 /* ============================================================
    Division cards (home)
    ============================================================ */
+/* Division grid sits at four across on desktop, one card per division. */
+.divisions { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.divisions .dcard-body { padding: 20px 20px 22px; }
+.divisions .dcard-body h3 { font-size: 1.2rem; }
+.divisions .dcard-body p { min-height: 104px; font-size: 0.8875rem; }
+
 .dcard {
   display: block;
   background: var(--card);
@@ -772,6 +778,11 @@ footer {
 /* ============================================================
    Responsive
    ============================================================ */
+@media (max-width: 1120px) {
+  .divisions { grid-template-columns: repeat(2, 1fr); }
+  .divisions .dcard-body p { min-height: 0; }
+}
+
 @media (max-width: 940px) {
   .wrap { padding-inline: 22px; }
   .nav { padding-inline: 16px; }
@@ -801,7 +812,7 @@ footer {
   .nav-links { flex-wrap: wrap; justify-content: center; }
   .section { padding: 60px 0; }
   .hero { padding-top: 48px; }
-  .grid-3, .res-grid { grid-template-columns: 1fr; }
+  .grid-3, .res-grid, .divisions { grid-template-columns: 1fr; }
   .mock-grid { grid-template-columns: 1fr; }
   .mock-grid > :nth-child(n + 2) { display: none; }
   .mock, .prob { padding: 22px; }

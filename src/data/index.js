@@ -1,6 +1,7 @@
 import quant from './quant.js';
 import consulting from './consulting.js';
 import finance from './finance.js';
+import trade from './trade.js';
 
 /* Counts are derived, never typed by hand, so adding a resource to one of the
    division files updates the hero badge, the check row and the division cards
@@ -36,8 +37,18 @@ export const DIVISIONS = [
     color: '#059669',
     img: 'images/div-finance.jpg',
     alt: 'Financial documents and a calculator on a desk',
-    desc: 'Markets, corporate finance, and valuation. The foundation the other two divisions build on, written for people starting from zero.',
+    desc: 'Markets, corporate finance, and valuation. The foundation the other divisions build on, written for people starting from zero.',
     sections: finance,
+  },
+  {
+    key: 'trade',
+    to: '/trade',
+    title: 'Trade',
+    color: '#0891b2',
+    img: 'images/div-trade.jpg',
+    alt: 'A market watchlist and price chart on screen',
+    desc: 'The Zerodha Varsity syllabus end to end: technical and fundamental analysis, futures, options, risk, and personal finance.',
+    sections: trade,
   },
 ].map((d) => ({ ...d, count: countOf(d.sections) }));
 
@@ -45,4 +56,4 @@ export const byKey = Object.fromEntries(DIVISIONS.map((d) => [d.key, d]));
 
 export const TOTAL = DIVISIONS.reduce((n, d) => n + d.count, 0);
 
-export { quant, consulting, finance };
+export { quant, consulting, finance, trade };

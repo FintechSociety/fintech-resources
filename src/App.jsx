@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx';
 import Quant from './pages/Quant.jsx';
 import Consulting from './pages/Consulting.jsx';
 import Finance from './pages/Finance.jsx';
+import Trade from './pages/Trade.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/quant" element={<Quant />} />
         <Route path="/consulting" element={<Consulting />} />
         <Route path="/finance" element={<Finance />} />
+        <Route path="/trade" element={<Trade />} />
         {/* Any unrecognised hash falls back to the home page instead of
             rendering an empty document. */}
         <Route path="*" element={<Navigate to="/" replace />} />

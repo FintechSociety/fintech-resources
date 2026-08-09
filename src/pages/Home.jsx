@@ -37,7 +37,7 @@ export default function Home() {
         <div className="wrap">
           <span className="badge">
             <span className="dot" />
-            {TOTAL} resources · 3 divisions · always free
+            {TOTAL} resources · {DIVISIONS.length} divisions · always free
           </span>
 
           <h1>
@@ -104,14 +104,14 @@ export default function Home() {
           <div className="wrap">
             <div className="sec-head">
               <p className="eyebrow">Pick a track</p>
-              <h2>Three divisions, one library</h2>
+              <h2>Every division, one library</h2>
               <p>
                 Each keeps its own reading list of books, courses, practice material, and tools.
                 Nothing is listed that a member has not worked through.
               </p>
             </div>
 
-            <div className="grid-3">
+            <div className="grid-3 divisions">
               {DIVISIONS.map((d) => (
                 <Link className="dcard" to={d.to} key={d.key}>
                   <div className="dcard-img">

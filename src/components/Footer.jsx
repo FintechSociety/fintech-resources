@@ -20,6 +20,7 @@ export default function Footer() {
             <li><Link to="/quant">Quant</Link></li>
             <li><Link to="/consulting">Consulting</Link></li>
             <li><Link to="/finance">Finance</Link></li>
+            <li><Link to="/trade">Trade</Link></li>
           </ul>
         </div>
 

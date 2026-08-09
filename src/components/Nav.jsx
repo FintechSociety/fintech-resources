@@ -6,6 +6,7 @@ const LINKS = [
   { to: '/quant', label: 'Quant' },
   { to: '/consulting', label: 'Consulting' },
   { to: '/finance', label: 'Finance' },
+  { to: '/trade', label: 'Trade' },
 ];
 
 export default function Nav() {
