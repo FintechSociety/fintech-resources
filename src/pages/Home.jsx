@@ -51,7 +51,7 @@ export default function Home() {
           </h1>
 
           <p className="lede">
-            Frameworks, casebooks, courses and tools across three divisions. No paywalls,
+            Frameworks, casebooks, courses and tools, gathered in one place. No paywalls,
             no logins. Start today instead of spending a week assembling a reading list.
           </p>
 
