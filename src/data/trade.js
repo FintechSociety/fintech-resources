@@ -119,6 +119,42 @@ const sections = [
     ],
   },
   {
+    title: 'Screeners and Tools',
+    subtitle: 'Where you actually look things up.',
+    intro:
+      'Reading about a company is one thing, finding it is another. These are the screeners and trackers to keep open in a second tab while you work through the modules.',
+    items: [
+      {
+        tag: 'tool',
+        title: 'Screener.in',
+        desc: 'Stock screener and fundamental analysis for Indian equities. Filter on any ratio, then read ten years of financials on one page. The default tool for Indian markets.',
+        href: 'https://www.screener.in/',
+        linkText: 'Open tool',
+      },
+      {
+        tag: 'tool',
+        title: 'Market Chameleon',
+        desc: 'Stock screener for US-listed equities, with unusually good options and volatility analytics alongside the usual fundamentals.',
+        href: 'https://marketchameleon.com/Screeners/Stocks',
+        linkText: 'Open tool',
+      },
+      {
+        tag: 'tool',
+        title: 'Trendlyne',
+        desc: 'Tracks what large investors and funds are holding, and lets you run a paper portfolio. Useful for testing an idea before any money is involved.',
+        href: 'https://trendlyne.com/',
+        linkText: 'Open tool',
+      },
+      {
+        tag: 'tool',
+        title: 'TradingView India',
+        desc: 'Free charting across Indian equities, indices, and crypto. Pair it with Module 2 so you are practising on live charts rather than screenshots.',
+        href: 'https://in.tradingview.com/',
+        linkText: 'Open tool',
+      },
+    ],
+  },
+  {
     title: 'Research',
     subtitle: 'Thirty years of Indian market data.',
     items: [

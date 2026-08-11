@@ -8,6 +8,30 @@
 const QT = 'https://github.com/AnkitGuin/Quant-RoadMap---Fintech-x-Ingenuity/blob/main/QT';
 
 const sections = [
+  /* ------------------------------------------------------------ Orientation */
+  {
+    title: 'Start Here',
+    subtitle: 'What the job actually is.',
+    intro:
+      "Before picking a track, it helps to know what quants are paid to find. These two explain the industry in its own words rather than a recruiter's.",
+    items: [
+      {
+        tag: 'video',
+        title: 'Quantcepts: A Video Series on Quantitative Finance',
+        desc: "WorldQuant's own playlist, starting from what an alpha is and building up. The clearest short introduction to how signals are researched and why most of them fail.",
+        href: 'https://www.youtube.com/playlist?list=PLmpIWlqVqfbfaaMNMG7UmJ70n96lGLA6J',
+        linkText: 'Watch series',
+      },
+      {
+        tag: 'free',
+        title: 'WorldQuant',
+        desc: 'The firm behind the series above, and one of the larger quantitative managers. Worth reading for how it describes the research process and the roles it hires into.',
+        href: 'https://www.worldquant.com/',
+        linkText: 'Visit',
+      },
+    ],
+  },
+
   /* ---------------------------------------------------------------- Trader */
   {
     title: 'Quant Trader: Practice',
