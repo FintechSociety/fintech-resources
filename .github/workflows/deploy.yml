@@ -28,6 +28,12 @@ jobs:
           node-version: 20
           cache: npm
 
+      # enablement:true turns Pages on if it has never been configured, so a
+      # fresh repository goes live on the first push with no manual setup.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - run: npm ci
       - run: npm run build
 
