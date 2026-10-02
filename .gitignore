@@ -10,3 +10,6 @@ dist
 # Windows, so an unanchored "Resources/" also matches public/resources/
 # and would silently drop every published PDF from the repo.
 /Resources/
+
+# Member credential sheet - never commit
+email_and_pass.xlsx

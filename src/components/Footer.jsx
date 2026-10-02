@@ -33,21 +33,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="footer-col">
-          <h4>Contribute</h4>
-          <ul>
-            <li>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                Suggest a resource
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                View on GitHub
-              </a>
-            </li>
-          </ul>
-        </div>
+
       </div>
 
       <div className="wrap footer-bottom">
