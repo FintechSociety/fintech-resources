@@ -1,7 +1,16 @@
 /* ============================================================
    Hero: money parallax
    ============================================================ */
-.money { position: relative; height: 390vh; background: #000; }
+.money {
+  /* Scroll progress, driven by MoneyParallax. The resting values live here so
+     the copy is laid out correctly before that script has loaded. */
+  --p: 0;
+  --pr: 0;
+  --cover: 0;
+  position: relative;
+  height: 390vh;
+  background: #000;
+}
 .money-stage {
   position: sticky;
   top: 0;
@@ -12,12 +21,13 @@
   transform: scale(calc(1 - var(--cover, 0) * 0.07));
   transform-origin: 50% 0;
   border-radius: calc(var(--cover, 0) * 28px);
+  /* The chalkboard's own gradient at its opening brightness, so the scene
+     fades in over a match. */
+  background: radial-gradient(circle 75vmax at 50% 45%, #12201a 0%, #0a1410 60%, #040907 100%);
 }
-.money-static {
-  background:
-    radial-gradient(ellipse at 50% 40%, #1c3228 0%, #0e1c16 60%, #040806 100%);
-}
-.money-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.money-scene { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
+.money-scene.on { opacity: 1; }
+.money-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .money-cover {
   position: absolute;
   inset: 0;

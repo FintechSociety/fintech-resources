@@ -11,6 +11,12 @@ import M from './dollarModel.js';
    is off screen. The section exposes its progress as the CSS variable --p
    (0 to 1) so overlay copy can fade with plain CSS.
 
+   This component is only the canvases. The page renders the .money section,
+   its .money-stage and the copy itself, so the text is there from the first
+   paint and never changes when this chunk arrives. The canvases stay
+   transparent until the note texture and the chalk font are in and a full
+   frame has been drawn, then fade in over the stage's matching gradient.
+
    The last screen of the section is the handover: the burn is finished, the
    stage stays pinned, and the next section slides up over it as a sheet.
    --cover (0 to 1) tracks that phase so the stage can sink back beneath it.
@@ -109,6 +115,9 @@ const ORIGINS = [
   [0.5, 0.0],
 ];
 
+// Show the scene by now even if the texture or font is still on its way.
+const MAX_WAIT_MS = 6000;
+
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 function bin(s) {
@@ -118,16 +127,16 @@ function bin(s) {
   return u.buffer;
 }
 
-export default function MoneyParallax({ children, className = '' }) {
-  const sectionRef = useRef(null);
-  const stageRef = useRef(null);
+export default function MoneyParallax() {
+  const rootRef = useRef(null);
   const bgRef = useRef(null);
   const glRef = useRef(null);
   const emberRef = useRef(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
+    const root = rootRef.current;
+    const stage = root.closest('.money-stage');
+    const section = root.closest('.money');
     const bgc = bgRef.current;
     const ec = emberRef.current;
     const ctx = bgc.getContext('2d');
@@ -156,7 +165,11 @@ export default function MoneyParallax({ children, className = '' }) {
     attr('uv', M.u, 2);
     geo.setIndex(new THREE.BufferAttribute(new Uint16Array(bin(M.i)), 1));
 
-    const tex = new THREE.TextureLoader().load(TEX_URL);
+    let ready = false;
+    let shown = false;
+    let texDone;
+    const texLoaded = new Promise((resolve) => { texDone = resolve; });
+    const tex = new THREE.TextureLoader().load(TEX_URL, texDone, undefined, texDone);
     tex.flipY = false;
     tex.anisotropy = 8;
 
@@ -452,6 +465,11 @@ export default function MoneyParallax({ children, className = '' }) {
       raf = visible ? requestAnimationFrame(frame) : 0;
       try {
         draw(ts);
+        // Only now is there a finished frame on the canvases to fade in.
+        if (ready && !shown) {
+          shown = true;
+          root.classList.add('on');
+        }
       } catch (err) {
         console.warn(err);
       }
@@ -463,7 +481,10 @@ export default function MoneyParallax({ children, className = '' }) {
     };
 
     size();
-    document.fonts?.load('40px Caveat').then(drawBg).catch(() => {});
+    const fontLoaded = Promise.resolve(document.fonts?.load('40px Caveat')).then(drawBg).catch(() => {});
+    const markReady = () => { ready = true; };
+    const waitId = setTimeout(markReady, MAX_WAIT_MS);
+    Promise.all([texLoaded, fontLoaded]).then(markReady);
     const ro = new ResizeObserver(size);
     ro.observe(stage);
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -476,6 +497,7 @@ export default function MoneyParallax({ children, className = '' }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(waitId);
       ro.disconnect();
       io.disconnect();
       window.removeEventListener('pointermove', onMove);
@@ -487,15 +509,10 @@ export default function MoneyParallax({ children, className = '' }) {
   }, []);
 
   return (
-    <section ref={sectionRef} className={`money ${className}`} style={{ '--p': 0, '--cover': 0 }}>
-      <div ref={stageRef} className="money-stage">
-        <canvas ref={bgRef} aria-hidden="true" />
-        <canvas ref={glRef} aria-hidden="true" />
-        <canvas ref={emberRef} aria-hidden="true" />
-        <div className="money-vig" aria-hidden="true" />
-        {children}
-        <div className="money-cover" aria-hidden="true" />
-      </div>
-    </section>
+    <div ref={rootRef} className="money-scene" aria-hidden="true">
+      <canvas ref={bgRef} />
+      <canvas ref={glRef} />
+      <canvas ref={emberRef} />
+    </div>
   );
 }

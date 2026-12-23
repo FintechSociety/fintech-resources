@@ -13,10 +13,19 @@ import { SHELF, SHELF_FEATURED } from '../data/shelf.js';
 const MoneyParallax = lazy(() => import('../components/fx/MoneyParallax.jsx'));
 const CareerCarousel = lazy(() => import('../components/fx/CareerCarousel.jsx'));
 
-function MoneyFallback({ children }) {
+/* The copy is on the page from the first paint; the 3D scene loads behind it
+   and fades itself in when it is ready. */
+function Hero() {
   return (
     <section className="money">
-      <div className="money-stage money-static">{children}</div>
+      <div className="money-stage">
+        <Suspense fallback={null}>
+          <MoneyParallax />
+        </Suspense>
+        <div className="money-vig" aria-hidden="true" />
+        <HeroCopy />
+        <div className="money-cover" aria-hidden="true" />
+      </div>
     </section>
   );
 }
@@ -112,12 +121,7 @@ function ReadingRoom() {
 export default function Home() {
   return (
     <main id="main">
-      <Suspense fallback={<MoneyFallback><HeroCopy /></MoneyFallback>}>
-        <MoneyParallax>
-          <HeroCopy />
-        </MoneyParallax>
-      </Suspense>
-
+      <Hero />
 
       <Tracks />
 
