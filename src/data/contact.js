@@ -8,8 +8,8 @@ export const CONTACT = [
   {
     key: 'email',
     label: 'Email',
-    value: 'fintech.society@example.com',
-    href: 'mailto:fintech.society@example.com',
+    value: 'fintech_society@iitbhilai.ac.in',
+    href: 'mailto:fintech_society@iitbhilai.ac.in',
   },
   {
     key: 'instagram',

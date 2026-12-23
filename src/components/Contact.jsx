@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import IsoArt from './IsoArt.jsx';
 import { CONTACT } from '../data/contact.js';
 
@@ -49,7 +50,12 @@ export default function Contact({ id = 'contact' }) {
                 >
                   <span className="contact-icon">{ICONS[c.key]}</span>
                   <span className="contact-label">{c.label}</span>
-                  <span className="contact-value">{c.value}</span>
+                  {/* A long address may wrap, but only before its @. */}
+                  <span className="contact-value">
+                    {c.value.split(/(?=@)/).map((part, i) => (
+                      <Fragment key={part}>{i > 0 && <wbr />}{part}</Fragment>
+                    ))}
+                  </span>
                   <span className="contact-go" aria-hidden="true">↗</span>
                 </a>
               </li>
