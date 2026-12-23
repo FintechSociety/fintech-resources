@@ -1,5 +1,5 @@
 /* The society's three contact channels, shown in the contact section in
-   this order. Replace the placeholder values with the real ones.
+   this order.
 
    label: what the row is called
    value: what visitors read (address, @handle, page name)
@@ -14,13 +14,13 @@ export const CONTACT = [
   {
     key: 'instagram',
     label: 'Instagram',
-    value: '@fintechsociety',
-    href: 'https://www.instagram.com/fintechsociety/',
+    value: '@fintech_iitbhilai',
+    href: 'https://www.instagram.com/fintech_iitbhilai/',
   },
   {
     key: 'linkedin',
     label: 'LinkedIn',
-    value: 'FinTech Society',
-    href: 'https://www.linkedin.com/company/fintechsociety/',
+    value: 'FinTech Society, IIT Bhilai',
+    href: 'https://www.linkedin.com/company/fintech-society-iit-bhilai/',
   },
 ];
